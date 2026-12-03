@@ -5,189 +5,220 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>المصرية للأدوات الصحية</title>
   <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --green: #166534;
+      --green-bg: #dcfce7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; width: 100%; }
     body {
       font-family: system-ui, -apple-system, Tahoma, Arial, sans-serif;
-      background: #f1f5f9;
-      color: #0f172a;
+      background: var(--bg);
+      color: var(--text);
       margin: 0;
       padding: 0;
-      line-height: 1.6;
+      line-height: 1.65;
     }
     header {
-      background: #0f4c81;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 13px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--teal); }
+    header h1 { margin: 0; font-size: 1.12rem; color: var(--primary); font-weight: 800; }
+    .header-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .container { max-width: 1220px; margin: 20px auto; padding: 0 14px 64px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    }
+    .login-card { max-width: 420px; margin: 44px auto; padding: 26px; }
+    .field { margin-bottom: 12px; }
+    label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 0.88rem; color: #1e293b; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.09);
+    }
+    input[readonly] { background: #f1f5f9; color: var(--primary); font-weight: 800; }
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.94; }
+    .btn-main { background: var(--primary); color: #ffffff; }
+    .btn-green { background: var(--teal); color: #ffffff; }
+    .btn-amber { background: var(--amber); color: #ffffff; }
+    .btn-red { background: var(--red-bg); color: var(--red); padding: 6px 10px; font-size: 0.8rem; }
+    .btn-outline { background: #ffffff; color: var(--primary); border: 1px solid var(--border-strong); padding: 6px 11px; font-size: 0.82rem; }
+    .btn-top { background: #f1f5f9; color: #1e293b; border: 1px solid var(--border); padding: 6px 11px; font-size: 0.82rem; }
+    .notif-bell {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      border-radius: 9px;
+    }
+    .notif-badge {
+      background: #ef4444;
       color: #ffffff;
-      padding: 14px 20px;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.75rem;
+      margin-right: 4px;
+      font-weight: 800;
+    }
+    .notif-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .notif-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 0.88rem;
+    }
+    .notif-item:last-child { border-bottom: none; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab { background: #ffffff; color: #334155; border: 1px solid var(--border); }
+    .tab.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stat { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 13px; }
+    .stat-title { font-size: 0.8rem; color: var(--muted); }
+    .stat-num { font-size: 1.22rem; font-weight: 800; color: var(--primary); margin-top: 3px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .b-wait { background: var(--amber-bg); color: var(--amber); }
+    .b-ok { background: var(--green-bg); color: var(--green); }
+    .b-rej { background: var(--red-bg); color: var(--red); }
+    .b-prep { background: var(--primary-soft); color: var(--primary); }
+    .msg { margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: var(--red-bg); color: var(--red); font-size: 0.86rem; display: none; }
+    .ok-msg { margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: var(--green-bg); color: var(--green); font-size: 0.86rem; display: none; }
+    .item-row-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-    header h1 {
-      margin: 0;
-      font-size: 1.15rem;
-    }
-    .header-btns {
+    .item-row-main { min-width: 210px; flex: 1 1 260px; }
+    .item-row-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; color: #334155; margin-top: 3px; }
+    .item-row-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .qty-box { width: 78px; text-align: center; font-weight: 800; background: #f8fafc; padding: 7px 8px; }
+    .inv-editor { background: #f8fafc; border: 1px solid var(--border-strong); border-radius: 14px; padding: 16px; margin-top: 16px; }
+    .summary-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-    }
-    .container {
-      max-width: 1180px;
-      margin: 20px auto;
-      padding: 0 15px 40px;
-    }
-    .card {
+      gap: 16px;
       background: #ffffff;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-    .login-card {
-      max-width: 440px;
-      margin: 35px auto;
-    }
-    .field {
-      margin-bottom: 12px;
-    }
-    label {
-      display: block;
-      margin-bottom: 5px;
-      font-weight: 700;
+      padding: 12px 14px;
+      margin-top: 12px;
       font-size: 0.9rem;
     }
-    input, select {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 9px 11px;
-      border: 1px solid #94a3b8;
-      border-radius: 7px;
-      font-size: 0.95rem;
-      font-family: inherit;
-    }
-    button {
-      padding: 9px 14px;
-      border: none;
-      border-radius: 7px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-    }
-    .btn-main {
-      background: #0f4c81;
-      color: #ffffff;
-    }
-    .btn-green {
-      background: #0d9488;
-      color: #ffffff;
-    }
-    .btn-red {
-      background: #fee2e2;
-      color: #b91c1c;
-      padding: 5px 10px;
-      font-size: 0.82rem;
-    }
-    .btn-top {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 6px 11px;
-      font-size: 0.84rem;
-    }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .client-shell { max-width: 900px; margin: 0 auto; }
+    .client-hero {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
       margin-bottom: 14px;
-    }
-    .tab {
-      background: #ffffff;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-    }
-    .tab.active {
-      background: #0f4c81;
-      color: #ffffff;
-      border-color: #0f4c81;
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .stat {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 12px;
-    }
-    .stat-title {
-      font-size: 0.82rem;
-      color: #64748b;
-    }
-    .stat-num {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #0f4c81;
-      margin-top: 4px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
       gap: 12px;
     }
-    .table-box {
-      overflow-x: auto;
-      margin-top: 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
+    .client-kpis { display: flex; flex-wrap: wrap; gap: 8px; }
+    .kpi-pill { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 7px 13px; min-width: 106px; }
+    .kpi-pill span { display: block; font-size: 0.75rem; color: var(--muted); }
+    .kpi-pill strong { font-size: 1.02rem; color: var(--primary); }
+    .section-card { background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+    .order-bar {
+      position: sticky;
+      bottom: 10px;
       background: #ffffff;
-      font-size: 0.88rem;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 11px 15px;
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(15, 76, 129, 0.1);
     }
-    th, td {
-      padding: 9px 11px;
-      border-bottom: 1px solid #e2e8f0;
-      text-align: right;
-      white-space: nowrap;
-    }
-    th {
-      background: #f8fafc;
-      color: #0f4c81;
-    }
-    .msg {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 7px;
-      background: #fef2f2;
-      color: #b91c1c;
-      font-size: 0.88rem;
-      display: none;
-    }
-    .ok-msg {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 7px;
-      background: #dcfce7;
-      color: #166534;
-      font-size: 0.88rem;
-      display: none;
-    }
-    .hidden {
-      display: none;
-    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <header>
-    <h1>المصرية للأدوات الصحية</h1>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>المصرية للأدوات الصحية</h1>
+    </div>
     <div class="header-btns">
+      <button type="button" class="btn-outline hidden" id="soundToggleBtn">صوت الإشعار: يعمل</button>
+      <button type="button" class="notif-bell hidden" id="notifBtn">
+        الإشعارات <span class="notif-badge" id="notifCount">0</span>
+      </button>
       <button type="button" class="btn-top" id="exportBtn">تصدير نسخة</button>
       <button type="button" class="btn-top" id="importTriggerBtn">استيراد نسخة</button>
       <input type="file" id="importInput" accept=".json" class="hidden" />
@@ -196,8 +227,16 @@
   </header>
 
   <div class="container">
+    <div id="notifPanel" class="notif-box hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <strong style="color:var(--primary);">الإشعارات</strong>
+        <button type="button" class="btn-outline" id="clearNotifBtn">إغلاق</button>
+      </div>
+      <div id="notifList"></div>
+    </div>
+
     <div id="loginBox" class="card login-card">
-      <h2 style="margin-top: 0; color: #0f4c81;">تسجيل الدخول</h2>
+      <h2 style="margin-top: 0; color: var(--primary);">تسجيل الدخول</h2>
       <div class="field">
         <label for="userCode">الكود</label>
         <input type="text" id="userCode" autocomplete="off" />
@@ -206,123 +245,208 @@
         <label for="userPass">المرور</label>
         <input type="password" id="userPass" autocomplete="off" />
       </div>
-      <button type="button" class="btn-main" style="width: 100%;" id="loginBtn">دخول</button>
+      <button type="button" class="btn-main" style="width: 100%; padding: 11px;" id="loginBtn">دخول</button>
       <div id="loginMsg" class="msg"></div>
     </div>
 
     <div id="adminPanel" class="hidden">
       <div class="stats" id="adminStats"></div>
       <div class="tabs">
-        <button type="button" class="tab active" id="tBtn-merchants" data-tab="merchants">التجار</button>
+        <button type="button" class="tab active" id="tBtn-merchants" data-tab="merchants">العملاء</button>
         <button type="button" class="tab" id="tBtn-products" data-tab="products">الأصناف والأسعار</button>
-        <button type="button" class="tab" id="tBtn-orders" data-tab="orders">الفواتير</button>
+        <button type="button" class="tab" id="tBtn-orders" data-tab="orders">الفواتير والخصومات</button>
+        <button type="button" class="tab" id="tBtn-discounts" data-tab="discounts">خصوماتي</button>
+        <button type="button" class="tab" id="tBtn-accounts" data-tab="accounts">حسابات العملاء</button>
         <button type="button" class="tab" id="tBtn-delivery" data-tab="delivery">تحت التسليم</button>
       </div>
 
       <div id="panel-merchants" class="card">
-        <h3 style="margin-top: 0;">إضافة أو تعديل تاجر</h3>
+        <h3 style="margin-top: 0;">إضافة أو تعديل عميل</h3>
         <div class="grid">
           <div class="field">
-            <label for="mCode">كود التاجر</label>
-            <input type="text" id="mCode" placeholder="مثال: T002" />
+            <label for="mCode">كود العميل التلقائي (أرقام)</label>
+            <input type="text" id="mCode" readonly />
           </div>
           <div class="field">
-            <label for="mName">اسم التاجر</label>
-            <input type="text" id="mName" placeholder="اسم التاجر أو المحل" />
+            <label for="mName">اسم العميل / المحل</label>
+            <input type="text" id="mName" placeholder="اسم العميل أو المحل" />
           </div>
           <div class="field">
-            <label for="mPass">المرور</label>
-            <input type="text" id="mPass" placeholder="مثال: 2222" />
+            <label for="mPass">كلمة المرور</label>
+            <input type="text" id="mPass" placeholder="مثال: 1111" />
           </div>
           <div class="field">
-            <label for="mDisc">نسبة الخصم (%)</label>
-            <input type="number" id="mDisc" value="10" min="0" max="80" />
+            <label for="mPhone">رقم الهاتف</label>
+            <input type="text" id="mPhone" placeholder="مثال: 01000000000" />
           </div>
           <div class="field">
-            <label for="mDebt">المديونية (ج.م)</label>
-            <input type="number" id="mDebt" value="0" min="0" />
+            <label for="mAddress">العنوان</label>
+            <input type="text" id="mAddress" placeholder="المحافظة / المنطقة / الشارع" />
+          </div>
+          <div class="field">
+            <label for="mDisc">الخصم الافتراضي (%)</label>
+            <input type="number" id="mDisc" value="0" min="0" max="95" step="0.5" class="clear-zero" />
+          </div>
+          <div class="field">
+            <label for="mDebt">المديونية الافتتاحية (ج.م)</label>
+            <input type="number" id="mDebt" value="0" min="0" step="0.5" class="clear-zero" />
           </div>
         </div>
-        <button type="button" class="btn-main" id="saveMerchantBtn">حفظ التاجر</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn-main" id="saveMerchantBtn">حفظ العميل</button>
+          <button type="button" class="btn-outline" id="newMerchantCodeBtn">كود عميل تلقائي جديد</button>
+        </div>
         <div id="adminNotice" class="ok-msg"></div>
-        <div class="table-box">
-          <table>
-            <thead>
-              <tr>
-                <th>الكود</th>
-                <th>الاسم</th>
-                <th>المرور</th>
-                <th>الخصم</th>
-                <th>المديونية</th>
-                <th>حذف</th>
-              </tr>
-            </thead>
-            <tbody id="merchantsRows"></tbody>
-          </table>
-        </div>
+        <div id="merchantsList" style="margin-top:14px;"></div>
       </div>
 
       <div id="panel-products" class="card hidden">
         <h3 style="margin-top: 0;">إضافة أو تعديل صنف</h3>
         <div class="grid">
           <div class="field">
-            <label for="pCode">كود الصنف</label>
-            <input type="text" id="pCode" placeholder="مثال: P01" />
+            <label for="pCode">كود الصنف التلقائي (أرقام)</label>
+            <input type="text" id="pCode" readonly />
           </div>
           <div class="field">
             <label for="pName">اسم الصنف</label>
             <input type="text" id="pName" placeholder="اسم الصنف" />
           </div>
           <div class="field">
-            <label for="pPrice">السعر الأساسي</label>
-            <input type="number" id="pPrice" value="0" min="0" step="0.5" />
+            <label for="pPrice">السعر الأساسي (ج.م)</label>
+            <input type="number" id="pPrice" value="0" min="0" step="0.5" class="clear-zero" />
           </div>
           <div class="field">
             <label for="pStock">الرصيد</label>
-            <input type="number" id="pStock" value="20" min="0" />
+            <input type="number" id="pStock" value="0" min="0" class="clear-zero" />
           </div>
         </div>
-        <button type="button" class="btn-main" id="saveProductBtn">حفظ الصنف</button>
-        <div class="table-box">
-          <table>
-            <thead>
-              <tr>
-                <th>الكود</th>
-                <th>الصنف</th>
-                <th>السعر</th>
-                <th>الرصيد</th>
-                <th>حذف</th>
-              </tr>
-            </thead>
-            <tbody id="productsRows"></tbody>
-          </table>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn-main" id="saveProductBtn">حفظ الصنف</button>
+          <button type="button" class="btn-outline" id="newCodeBtn">كود تلقائي جديد</button>
         </div>
+        <div id="productsList" style="margin-top:14px;"></div>
       </div>
 
       <div id="panel-orders" class="card hidden">
-        <h3 style="margin-top: 0;">الطلبات والفواتير</h3>
-        <div class="table-box">
-          <table>
-            <thead>
-              <tr>
-                <th>رقم الفاتورة</th>
-                <th>التاجر</th>
-                <th>التاريخ</th>
-                <th>الإجمالي</th>
-                <th>الحالة</th>
-                <th>اعتماد</th>
-              </tr>
-            </thead>
-            <tbody id="ordersRows"></tbody>
-          </table>
+        <h3 style="margin-top: 0;">الفواتير والخصومات وتعديل الفواتير</h3>
+        <div id="ordersList" style="margin-top:12px;"></div>
+
+        <div id="invoiceEditor" class="inv-editor hidden">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <h4 id="editorTitle" style="margin:0; color:var(--primary);">مراجعة وتعديل الفاتورة</h4>
+            <button type="button" class="btn-outline" id="closeEditorBtn">إغلاق</button>
+          </div>
+
+          <div class="grid" style="margin-top:12px;">
+            <div class="field">
+              <label for="invDiscPct">خصم إجمالي على الفاتورة (%)</label>
+              <input type="number" id="invDiscPct" min="0" max="95" step="0.5" value="0" class="clear-zero" />
+            </div>
+            <div class="field">
+              <label for="invDiscAmt">أو خصم إجمالي بالمبلغ (ج.م)</label>
+              <input type="number" id="invDiscAmt" min="0" step="0.5" value="0" class="clear-zero" />
+            </div>
+            <div class="field">
+              <label for="invAdminNote">ملاحظة الإدارة للعميل</label>
+              <input type="text" id="invAdminNote" placeholder="ملاحظة تظهر للعميل" />
+            </div>
+          </div>
+
+          <div class="card" style="background:#ffffff; margin-top:10px; padding:14px;">
+            <strong style="color:var(--primary); display:block; margin-bottom:8px;">إضافة أو تعديل بنود الفاتورة</strong>
+            <div class="grid">
+              <div class="field">
+                <label for="editPickProduct">اختر صنفاً لإضافته للفاتورة</label>
+                <select id="editPickProduct"></select>
+              </div>
+              <div class="field">
+                <label for="editPickQty">الكمية</label>
+                <input type="number" id="editPickQty" min="1" value="1" class="clear-zero" />
+              </div>
+              <div class="field" style="display:flex; align-items:flex-end;">
+                <button type="button" class="btn-outline" style="width:100%;" id="addItemToOrderBtn">إضافة صنف للفاتورة</button>
+              </div>
+            </div>
+            <div id="editorItemsList" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="summary-strip" id="editorSummary"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+            <button type="button" class="btn-main" id="saveInvoiceEditsBtn">حفظ تعديلات الفاتورة</button>
+            <button type="button" class="btn-amber" id="sendOfferBtn">إرسال الخصومات للعميل للموافقة</button>
+            <button type="button" class="btn-green" id="workOnOrderBtn">تم العمل على طلبك</button>
+            <button type="button" class="btn-green" id="receiveInvoiceBtn">تم استلام الفاتورة</button>
+          </div>
         </div>
       </div>
 
-      <div id="panel-delivery" class="card hidden">
-        <h3 style="margin-top: 0;">أصناف تحت التسليم</h3>
+      <div id="panel-discounts" class="card hidden">
+        <h3 style="margin-top: 0;">خصوماتي</h3>
         <div class="grid">
           <div class="field">
-            <label for="dMerchant">التاجر</label>
+            <label for="myDiscType">النوع</label>
+            <select id="myDiscType">
+              <option value="خصم منحته لعميل">خصم منحته لعميل</option>
+              <option value="خصم حصلت عليه من مورد">خصم حصلت عليه من مورد</option>
+              <option value="تسوية خصم">تسوية خصم</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="myDiscParty">الاسم / العميل / المورد</label>
+            <input type="text" id="myDiscParty" placeholder="اسم الجهة أو رقم الفاتورة" />
+          </div>
+          <div class="field">
+            <label for="myDiscValue">قيمة الخصم (ج.م)</label>
+            <input type="number" id="myDiscValue" min="0" step="0.5" value="0" class="clear-zero" />
+          </div>
+          <div class="field">
+            <label for="myDiscNote">ملاحظة</label>
+            <input type="text" id="myDiscNote" placeholder="تفاصيل الخصم" />
+          </div>
+        </div>
+        <button type="button" class="btn-main" id="addMyDiscBtn">تسجيل في خصوماتي</button>
+        <div id="myDiscountsList" style="margin-top:14px;"></div>
+      </div>
+
+      <div id="panel-accounts" class="card hidden">
+        <h3 style="margin-top: 0;">حسابات العملاء</h3>
+        <div class="grid">
+          <div class="field">
+            <label for="accMerchant">اختر العميل</label>
+            <select id="accMerchant"></select>
+          </div>
+          <div class="field">
+            <label for="accAction">نوع العملية</label>
+            <select id="accAction">
+              <option value="add_debt">إضافة مديونية</option>
+              <option value="paid_to">مدفوع له</option>
+              <option value="paid_from">مدفوع منه</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="accAmount">المبلغ (ج.م)</label>
+            <input type="number" id="accAmount" min="0.5" step="0.5" value="0" class="clear-zero" />
+          </div>
+          <div class="field">
+            <label for="accNote">بيان / ملاحظة</label>
+            <input type="text" id="accNote" placeholder="تفاصيل الحركة أو السداد" />
+          </div>
+        </div>
+        <button type="button" class="btn-green" id="saveAccTxBtn">تنفيذ الحركة على الحساب</button>
+
+        <h4 style="margin-top:18px; margin-bottom:8px; color:var(--primary);">أرصدة العملاء</h4>
+        <div id="accountsSummaryList"></div>
+
+        <h4 style="margin-top:18px; margin-bottom:8px; color:var(--primary);">كشف حركات الحسابات</h4>
+        <div id="accountTxList"></div>
+      </div>
+
+      <div id="panel-delivery" class="card hidden">
+        <h3 style="margin-top: 0;">تحت التسليم</h3>
+        <div class="grid">
+          <div class="field">
+            <label for="dMerchant">العميل</label>
             <select id="dMerchant"></select>
           </div>
           <div class="field">
@@ -331,90 +455,49 @@
           </div>
           <div class="field">
             <label for="dQty">الكمية المتبقية</label>
-            <input type="number" id="dQty" value="1" min="1" />
+            <input type="number" id="dQty" value="0" min="1" class="clear-zero" />
           </div>
           <div class="field">
             <label for="dNote">ملاحظة</label>
-            <input type="text" id="dNote" placeholder="موعد التسليم أو ملاحظة" />
+            <input type="text" id="dNote" placeholder="ملاحظة" />
           </div>
         </div>
         <button type="button" class="btn-green" id="addDeliveryBtn">إضافة تحت التسليم</button>
-        <div class="table-box">
-          <table>
-            <thead>
-              <tr>
-                <th>التاجر</th>
-                <th>الصنف</th>
-                <th>الكمية</th>
-                <th>ملاحظة</th>
-                <th>حذف</th>
-              </tr>
-            </thead>
-            <tbody id="deliveryRows"></tbody>
-          </table>
-        </div>
+        <div id="deliveryList" style="margin-top:14px;"></div>
       </div>
     </div>
 
     <div id="merchantPanel" class="hidden">
-      <div class="stats" id="merchantStats"></div>
-      <div class="tabs">
-        <button type="button" class="tab active" id="mBtn-catalog" data-mtab="catalog">الأسعار والطلب</button>
-        <button type="button" class="tab" id="mBtn-invoices" data-mtab="invoices">فواتيري</button>
-        <button type="button" class="tab" id="mBtn-delivery" data-mtab="delivery">تحت التسليم</button>
-      </div>
-
-      <div id="mPanel-catalog" class="card">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
-          <h3 style="margin: 0;">قائمة الأصناف</h3>
-          <button type="button" class="btn-green" id="sendOrderBtn">إرسال طلب (<span id="cartTotalQty">0</span>)</button>
+      <div class="client-shell">
+        <div class="client-hero">
+          <div>
+            <div style="font-size:0.8rem; color:var(--muted);">أهلاً بك</div>
+            <h2 id="clientWelcomeTitle" style="margin:2px 0 0; color:var(--primary); font-size:1.2rem;"></h2>
+          </div>
+          <div class="client-kpis" id="merchantStats"></div>
         </div>
+
         <div id="merchantNotice" class="ok-msg"></div>
-        <div class="table-box">
-          <table>
-            <thead>
-              <tr>
-                <th>الصنف</th>
-                <th>السعر الأساسي</th>
-                <th>سعرك بعد الخصم</th>
-                <th>الكمية</th>
-              </tr>
-            </thead>
-            <tbody id="catalogRows"></tbody>
-          </table>
-        </div>
-      </div>
 
-      <div id="mPanel-invoices" class="card hidden">
-        <h3 style="margin-top: 0;">فواتيري وطلباتي</h3>
-        <div class="table-box">
-          <table>
-            <thead>
-              <tr>
-                <th>رقم الفاتورة</th>
-                <th>التاريخ</th>
-                <th>الإجمالي</th>
-                <th>الحالة</th>
-              </tr>
-            </thead>
-            <tbody id="myOrdersRows"></tbody>
-          </table>
+        <div class="section-card">
+          <h3 style="margin:0 0 10px; color:var(--primary);">الأصناف والطلب</h3>
+          <div id="catalogList"></div>
+          <div class="order-bar">
+            <div style="font-size:0.9rem;">
+              الكمية المختارة: <strong id="cartTotalQty" style="color:var(--primary);">0</strong>
+            </div>
+            <button type="button" class="btn-green" id="sendOrderBtn">إرسال الفاتورة</button>
+          </div>
         </div>
-      </div>
 
-      <div id="mPanel-delivery" class="card hidden">
-        <h3 style="margin-top: 0;">أصناف تحت التسليم</h3>
-        <div class="table-box">
-          <table>
-            <thead>
-              <tr>
-                <th>الصنف</th>
-                <th>الكمية المتبقية</th>
-                <th>ملاحظة</th>
-              </tr>
-            </thead>
-            <tbody id="myDeliveryRows"></tbody>
-          </table>
+        <div class="section-card">
+          <h3 style="margin:0 0 10px; color:var(--primary);">فواتيري</h3>
+          <div id="myOrdersList"></div>
+        </div>
+
+        <div class="section-card">
+          <h3 style="margin:0 0 10px; color:var(--primary);">تحت التسليم</h3>
+          <div id="myDeliveryList"></div>
         </div>
       </div>
     </div>
@@ -422,7 +505,7 @@
 
   <script>
     (function() {
-      var KEY = "masrya_portal_data_admin_5555_v1";
+      var KEY = "masrya_portal_data_v5_5555";
       var ADMIN_CODE = "5555";
       var ADMIN_PASS = "1234";
 
@@ -430,16 +513,19 @@
         merchants: [],
         products: [],
         orders: [],
-        deliveries: []
+        deliveries: [],
+        myDiscounts: [],
+        accountTx: [],
+        notifications: [],
+        soundEnabled: true
       };
 
       var db = readDb();
       var me = null;
       var bag = {};
+      var activeOrderId = null;
 
-      function cloneObj(o) {
-        return JSON.parse(JSON.stringify(o));
-      }
+      function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
 
       function readDb() {
         try {
@@ -450,7 +536,11 @@
             merchants: obj && Array.isArray(obj.merchants) ? obj.merchants : [],
             products: obj && Array.isArray(obj.products) ? obj.products : [],
             orders: obj && Array.isArray(obj.orders) ? obj.orders : [],
-            deliveries: obj && Array.isArray(obj.deliveries) ? obj.deliveries : []
+            deliveries: obj && Array.isArray(obj.deliveries) ? obj.deliveries : [],
+            myDiscounts: obj && Array.isArray(obj.myDiscounts) ? obj.myDiscounts : [],
+            accountTx: obj && Array.isArray(obj.accountTx) ? obj.accountTx : [],
+            notifications: obj && Array.isArray(obj.notifications) ? obj.notifications : [],
+            soundEnabled: obj && typeof obj.soundEnabled === "boolean" ? obj.soundEnabled : true
           };
         } catch (err) {
           return cloneObj(initData);
@@ -458,9 +548,7 @@
       }
 
       function writeDb() {
-        try {
-          window.localStorage.setItem(KEY, JSON.stringify(db));
-        } catch (err) {}
+        try { window.localStorage.setItem(KEY, JSON.stringify(db)); } catch (err) {}
       }
 
       function safeText(v) {
@@ -469,56 +557,201 @@
         return div.innerHTML;
       }
 
+      function todayStr() { return new Date().toISOString().slice(0, 10); }
+
+      function attachAutoClearZero(inputEl) {
+        if (!inputEl || inputEl.dataset.zeroBound) return;
+        inputEl.dataset.zeroBound = "1";
+        inputEl.addEventListener("focus", function() {
+          var val = String(this.value || "").trim();
+          if (val === "0" || val === "0.0" || val === "0.00") {
+            this.dataset.prevZero = val;
+            this.value = "";
+          } else {
+            this.dataset.prevZero = "";
+          }
+        });
+        inputEl.addEventListener("blur", function() {
+          if (String(this.value || "").trim() === "" && this.dataset.prevZero) {
+            this.value = this.dataset.prevZero;
+          }
+          this.dataset.prevZero = "";
+        });
+      }
+
+      function bindAllZeroInputs() {
+        var list = document.querySelectorAll("input[type='number']");
+        for (var i = 0; i < list.length; i++) {
+          attachAutoClearZero(list[i]);
+        }
+      }
+
+      function playAlertSound() {
+        if (!db.soundEnabled) return;
+        try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          var ctx = new AudioCtx();
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.11);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.34);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.35);
+        } catch (err) {}
+      }
+
+      function updateSoundButton() {
+        var btn = document.getElementById("soundToggleBtn");
+        if (!btn) return;
+        btn.textContent = db.soundEnabled ? "صوت الإشعار: يعمل" : "صوت الإشعار: مكتوم";
+      }
+
+      function addNotif(targetRole, targetCode, text) {
+        db.notifications.unshift({
+          id: "N-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+          targetRole: targetRole,
+          targetCode: targetCode || "",
+          text: text,
+          date: todayStr(),
+          read: false
+        });
+        if (db.notifications.length > 100) db.notifications = db.notifications.slice(0, 100);
+        if (me && ((me.role === "admin" && targetRole === "admin") || (me.role === "merchant" && targetRole === "merchant" && targetCode === me.code))) {
+          playAlertSound();
+        }
+      }
+
+      function myNotifs() {
+        if (!me) return [];
+        if (me.role === "admin") return db.notifications.filter(function(n) { return n.targetRole === "admin"; });
+        return db.notifications.filter(function(n) { return n.targetRole === "merchant" && n.targetCode === me.code; });
+      }
+
+      function refreshNotifBadge() {
+        var btn = document.getElementById("notifBtn");
+        if (!me) {
+          btn.classList.add("hidden");
+          document.getElementById("notifPanel").classList.add("hidden");
+          return;
+        }
+        btn.classList.remove("hidden");
+        var list = myNotifs();
+        var unread = list.filter(function(n) { return !n.read; }).length;
+        document.getElementById("notifCount").textContent = unread;
+      }
+
+      function toggleNotifPanel() {
+        var panel = document.getElementById("notifPanel");
+        var willShow = panel.classList.contains("hidden");
+        if (willShow) {
+          var list = myNotifs();
+          var html = "";
+          if (list.length === 0) {
+            html = '<div class="notif-item">لا توجد إشعارات حالياً</div>';
+          } else {
+            for (var i = 0; i < list.length; i++) {
+              html +=
+                '<div class="notif-item">' +
+                "<span>" + safeText(list[i].text) + "</span>" +
+                '<span style="color:var(--muted); font-size:0.78rem;">' + safeText(list[i].date) + "</span>" +
+                "</div>";
+            }
+          }
+          document.getElementById("notifList").innerHTML = html;
+          for (var j = 0; j < db.notifications.length; j++) {
+            var n = db.notifications[j];
+            if (me.role === "admin" && n.targetRole === "admin") n.read = true;
+            if (me.role === "merchant" && n.targetRole === "merchant" && n.targetCode === me.code) n.read = true;
+          }
+          writeDb();
+          refreshNotifBadge();
+          panel.classList.remove("hidden");
+        } else {
+          panel.classList.add("hidden");
+        }
+      }
+
+      function generateNumericCode(startFrom, list) {
+        var maxNum = startFrom - 1;
+        for (var i = 0; i < list.length; i++) {
+          var c = String(list[i].code || "").trim();
+          if (/^\d+$/.test(c)) {
+            var num = parseInt(c, 10);
+            if (!isNaN(num) && num > maxNum) maxNum = num;
+          }
+        }
+        return String(maxNum + 1);
+      }
+
+      function generateInvoiceNumber() {
+        var maxNum = 4999;
+        for (var i = 0; i < db.orders.length; i++) {
+          var idStr = String(db.orders[i].id || "").trim();
+          var digits = idStr.replace(/\D+/g, "");
+          if (digits) {
+            var num = parseInt(digits, 10);
+            if (!isNaN(num) && num > maxNum) maxNum = num;
+          }
+        }
+        return String(maxNum + 1);
+      }
+
+      function setAutoProductCode() {
+        var input = document.getElementById("pCode");
+        if (input) input.value = generateNumericCode(100, db.products);
+      }
+
+      function setAutoMerchantCode() {
+        var input = document.getElementById("mCode");
+        if (input) input.value = generateNumericCode(100, db.merchants);
+      }
+
       function showErr(t) {
         var box = document.getElementById("loginMsg");
         box.textContent = t;
         box.style.display = "block";
       }
 
-      function hideErr() {
-        var box = document.getElementById("loginMsg");
-        box.style.display = "none";
-      }
+      function hideErr() { document.getElementById("loginMsg").style.display = "none"; }
 
       function notify(id, text) {
         var el = document.getElementById(id);
         if (!el) return;
         el.textContent = text;
         el.style.display = "block";
-        setTimeout(function() {
-          el.style.display = "none";
-        }, 2500);
+        setTimeout(function() { el.style.display = "none"; }, 3000);
       }
 
       function doLogin() {
         hideErr();
-        var c = (document.getElementById("userCode").value || "").trim().toUpperCase();
+        var c = (document.getElementById("userCode").value || "").trim();
         var p = (document.getElementById("userPass").value || "").trim();
-
-        if (!c || !p) {
-          showErr("من فضلك اكتب الكود وكلمة المرور");
-          return;
-        }
-
+        if (!c || !p) { showErr("من فضلك اكتب الكود وكلمة المرور"); return; }
         if (c === ADMIN_CODE && p === ADMIN_PASS) {
           me = { role: "admin", code: ADMIN_CODE, name: "الإدارة" };
           showPanel();
           return;
         }
-
         var found = null;
         for (var i = 0; i < db.merchants.length; i++) {
-          if (String(db.merchants[i].code).trim().toUpperCase() === c && String(db.merchants[i].pass).trim() === p) {
+          if (String(db.merchants[i].code).trim() === c && String(db.merchants[i].pass).trim() === p) {
             found = db.merchants[i];
             break;
           }
         }
-
         if (found) {
           me = {
             role: "merchant",
             code: found.code,
             name: found.name,
+            phone: found.phone || "",
+            address: found.address || "",
             pass: found.pass,
             disc: found.disc,
             debt: found.debt
@@ -527,28 +760,37 @@
           showPanel();
           return;
         }
-
         showErr("الكود أو كلمة المرور غير صحيحة");
       }
 
       function showPanel() {
         document.getElementById("loginBox").classList.add("hidden");
         document.getElementById("logoutBtn").classList.remove("hidden");
+        document.getElementById("soundToggleBtn").classList.remove("hidden");
+        updateSoundButton();
+        refreshNotifBadge();
         if (me.role === "admin") {
           document.getElementById("merchantPanel").classList.add("hidden");
           document.getElementById("adminPanel").classList.remove("hidden");
+          setAutoMerchantCode();
+          setAutoProductCode();
           drawAdmin();
         } else {
           document.getElementById("adminPanel").classList.add("hidden");
           document.getElementById("merchantPanel").classList.remove("hidden");
           drawMerchant();
         }
+        bindAllZeroInputs();
       }
 
       function doLogout() {
         me = null;
         bag = {};
+        activeOrderId = null;
         document.getElementById("logoutBtn").classList.add("hidden");
+        document.getElementById("soundToggleBtn").classList.add("hidden");
+        document.getElementById("notifBtn").classList.add("hidden");
+        document.getElementById("notifPanel").classList.add("hidden");
         document.getElementById("adminPanel").classList.add("hidden");
         document.getElementById("merchantPanel").classList.add("hidden");
         document.getElementById("loginBox").classList.remove("hidden");
@@ -558,101 +800,543 @@
       }
 
       function openAdminTab(name) {
-        var list = ["merchants", "products", "orders", "delivery"];
+        var list = ["merchants", "products", "orders", "discounts", "accounts", "delivery"];
         for (var i = 0; i < list.length; i++) {
           var t = list[i];
           document.getElementById("panel-" + t).classList.toggle("hidden", t !== name);
           document.getElementById("tBtn-" + t).classList.toggle("active", t === name);
         }
+        if (name === "merchants") setAutoMerchantCode();
+        else if (name === "products") setAutoProductCode();
+        bindAllZeroInputs();
+      }
+
+      function calcOrderTotals(order) {
+        var subtotal = 0;
+        var items = Array.isArray(order.items) ? order.items : [];
+        for (var i = 0; i < items.length; i++) {
+          var qty = Number(items[i].qty || 0);
+          var price = Number(items[i].price || 0);
+          var itemDiscPct = Number(items[i].itemDiscPct || 0);
+          subtotal += qty * price * (1 - itemDiscPct / 100);
+        }
+        subtotal = Math.round(subtotal * 100) / 100;
+        var invDiscPct = Number(order.invDiscPct || 0);
+        var invDiscAmt = Number(order.invDiscAmt || 0);
+        var totalDiscount = Math.round((subtotal * (invDiscPct / 100) + invDiscAmt) * 100) / 100;
+        if (totalDiscount > subtotal) totalDiscount = subtotal;
+        var net = Math.round((subtotal - totalDiscount) * 100) / 100;
+        return { subtotal: subtotal, totalDiscount: totalDiscount, net: net };
+      }
+
+      function statusBadge(st) {
+        if (st === "تم استلام الفاتورة") return '<span class="badge b-ok">تم استلام الفاتورة</span>';
+        if (st === "تم استلام الطلب") return '<span class="badge b-ok">تم استلام الطلب</span>';
+        if (st === "تم العمل على طلبك") return '<span class="badge b-prep">تم العمل على طلبك</span>';
+        if (st === "وافق العميل على الأسعار") return '<span class="badge b-ok">وافق العميل على الأسعار</span>';
+        if (st === "بانتظار موافقة العميل") return '<span class="badge b-wait">بانتظار موافقة العميل</span>';
+        if (st === "مرفوضة من العميل") return '<span class="badge b-rej">مرفوضة من العميل</span>';
+        return '<span class="badge b-wait">' + safeText(st || "جديدة") + "</span>";
       }
 
       function drawAdmin() {
         var sumDebt = 0;
-        for (var i = 0; i < db.merchants.length; i++) {
-          sumDebt += Number(db.merchants[i].debt || 0);
-        }
+        for (var i = 0; i < db.merchants.length; i++) sumDebt += Number(db.merchants[i].debt || 0);
+        var sumMyDisc = 0;
+        for (var dIdx = 0; dIdx < db.myDiscounts.length; dIdx++) sumMyDisc += Number(db.myDiscounts[dIdx].value || 0);
+
         document.getElementById("adminStats").innerHTML =
-          '<div class="stat"><div class="stat-title">عدد التجار</div><div class="stat-num">' + db.merchants.length + '</div></div>' +
+          '<div class="stat"><div class="stat-title">عدد العملاء</div><div class="stat-num">' + db.merchants.length + '</div></div>' +
           '<div class="stat"><div class="stat-title">عدد الأصناف</div><div class="stat-num">' + db.products.length + '</div></div>' +
-          '<div class="stat"><div class="stat-title">إجمالي المديونيات</div><div class="stat-num">' + sumDebt + '</div></div>' +
-          '<div class="stat"><div class="stat-title">تحت التسليم</div><div class="stat-num">' + db.deliveries.length + '</div></div>';
+          '<div class="stat"><div class="stat-title">الفواتير</div><div class="stat-num">' + db.orders.length + '</div></div>' +
+          '<div class="stat"><div class="stat-title">خصوماتي</div><div class="stat-num">' + sumMyDisc + '</div></div>' +
+          '<div class="stat"><div class="stat-title">إجمالي المديونيات</div><div class="stat-num">' + sumDebt + '</div></div>';
 
         var mHtml = "";
         for (var j = 0; j < db.merchants.length; j++) {
           var m = db.merchants[j];
           mHtml +=
-            "<tr>" +
-            "<td>" + safeText(m.code) + "</td>" +
-            "<td>" + safeText(m.name) + "</td>" +
-            "<td>" + safeText(m.pass) + "</td>" +
-            "<td>" + Number(m.disc || 0) + "%</td>" +
-            "<td>" + Number(m.debt || 0) + "</td>" +
-            '<td><button type="button" class="btn-red del-merchant-btn" data-code="' + safeText(m.code) + '">حذف</button></td>' +
-            "</tr>";
+            '<div class="item-row-card">' +
+            '<div class="item-row-main">' +
+            '<b>' + safeText(m.name) + '</b> <span style="color:var(--primary); font-weight:800;">(' + safeText(m.code) + ')</span>' +
+            '<div class="item-row-meta">' +
+            '<span>مرور: ' + safeText(m.pass) + '</span>' +
+            '<span>هاتف: ' + safeText(m.phone || "—") + '</span>' +
+            '<span>عنوان: ' + safeText(m.address || "—") + '</span>' +
+            '<span>خصم: ' + Number(m.disc || 0) + '%</span>' +
+            '<span>مديونية: <b>' + Number(m.debt || 0) + '</b></span>' +
+            '</div></div>' +
+            '<div class="item-row-controls">' +
+            '<button type="button" class="btn-outline edit-merchant-btn" data-code="' + safeText(m.code) + '">تعديل</button>' +
+            '<button type="button" class="btn-red del-merchant-btn" data-code="' + safeText(m.code) + '">حذف</button>' +
+            '</div></div>';
         }
-        document.getElementById("merchantsRows").innerHTML = mHtml || '<tr><td colspan="6">لا يوجد تجار</td></tr>';
+        document.getElementById("merchantsList").innerHTML = mHtml || '<div style="color:var(--muted);">لا يوجد عملاء بعد</div>';
 
         var pHtml = "";
         for (var k = 0; k < db.products.length; k++) {
           var p = db.products[k];
           pHtml +=
-            "<tr>" +
-            "<td>" + safeText(p.code) + "</td>" +
-            "<td>" + safeText(p.name) + "</td>" +
-            "<td>" + Number(p.price || 0) + "</td>" +
-            "<td>" + Number(p.stock || 0) + "</td>" +
-            '<td><button type="button" class="btn-red del-product-btn" data-code="' + safeText(p.code) + '">حذف</button></td>' +
-            "</tr>";
+            '<div class="item-row-card">' +
+            '<div class="item-row-main">' +
+            '<b>' + safeText(p.name) + '</b> <span style="color:var(--primary); font-weight:800;">(' + safeText(p.code) + ')</span>' +
+            '<div class="item-row-meta">' +
+            '<span>السعر: <b>' + Number(p.price || 0) + ' ج.م</b></span>' +
+            '<span>الرصيد: ' + Number(p.stock || 0) + '</span>' +
+            '</div></div>' +
+            '<div class="item-row-controls">' +
+            '<button type="button" class="btn-outline edit-product-btn" data-code="' + safeText(p.code) + '">تعديل</button>' +
+            '<button type="button" class="btn-red del-product-btn" data-code="' + safeText(p.code) + '">حذف</button>' +
+            '</div></div>';
         }
-        document.getElementById("productsRows").innerHTML = pHtml || '<tr><td colspan="5">لا توجد أصناف</td></tr>';
+        document.getElementById("productsList").innerHTML = pHtml || '<div style="color:var(--muted);">لا توجد أصناف بعد</div>';
 
         var oHtml = "";
         for (var n = 0; n < db.orders.length; n++) {
           var o = db.orders[n];
+          var t = calcOrderTotals(o);
           oHtml +=
-            "<tr>" +
-            "<td>" + safeText(o.id) + "</td>" +
-            "<td>" + safeText(o.name) + "</td>" +
-            "<td>" + safeText(o.date) + "</td>" +
-            "<td>" + Number(o.total || 0) + "</td>" +
-            "<td>" + safeText(o.status) + "</td>" +
-            "<td>" + (o.status !== "معتمدة" ? '<button type="button" class="btn-main approve-order-btn" data-id="' + safeText(o.id) + '">اعتماد</button>' : "—") + "</td>" +
-            "</tr>";
+            '<div class="item-row-card">' +
+            '<div class="item-row-main">' +
+            '<b>فاتورة #' + safeText(o.id) + '</b> — ' + safeText(o.name) + ' ' + statusBadge(o.status) +
+            '<div class="item-row-meta">' +
+            '<span>التاريخ: ' + safeText(o.date) + '</span>' +
+            '<span>قبل الخصم: ' + t.subtotal + '</span>' +
+            '<span>الخصم: ' + t.totalDiscount + '</span>' +
+            '<span>الصافي: <b>' + t.net + ' ج.م</b></span>' +
+            '</div></div>' +
+            '<div class="item-row-controls">' +
+            '<button type="button" class="btn-main open-order-btn" data-id="' + safeText(o.id) + '">فتح وتعديل</button>' +
+            '<button type="button" class="btn-green quick-receive-inv-btn" data-id="' + safeText(o.id) + '">تم استلام الفاتورة</button>' +
+            '</div></div>';
         }
-        document.getElementById("ordersRows").innerHTML = oHtml || '<tr><td colspan="6">لا توجد طلبات</td></tr>';
+        document.getElementById("ordersList").innerHTML = oHtml || '<div style="color:var(--muted);">لا توجد فواتير بعد</div>';
+
+        var discHtml = "";
+        for (var md = 0; md < db.myDiscounts.length; md++) {
+          var rowD = db.myDiscounts[md];
+          discHtml +=
+            '<div class="item-row-card">' +
+            '<div class="item-row-main">' +
+            '<b>' + safeText(rowD.type) + '</b> — ' + safeText(rowD.party) +
+            '<div class="item-row-meta">' +
+            '<span>القيمة: <b>' + Number(rowD.value || 0) + ' ج.م</b></span>' +
+            '<span>التاريخ: ' + safeText(rowD.date) + '</span>' +
+            (rowD.note ? '<span>ملاحظة: ' + safeText(rowD.note) + '</span>' : '') +
+            '</div></div>' +
+            '<div class="item-row-controls">' +
+            '<button type="button" class="btn-red del-mydisc-btn" data-id="' + safeText(rowD.id) + '">حذف</button>' +
+            '</div></div>';
+        }
+        document.getElementById("myDiscountsList").innerHTML = discHtml || '<div style="color:var(--muted);">لا توجد خصومات مسجلة</div>';
 
         var opts = "";
         for (var x = 0; x < db.merchants.length; x++) {
           opts += '<option value="' + safeText(db.merchants[x].code) + '">' + safeText(db.merchants[x].name) + " (" + safeText(db.merchants[x].code) + ")</option>";
         }
         document.getElementById("dMerchant").innerHTML = opts;
+        document.getElementById("accMerchant").innerHTML = opts;
+
+        var accSumHtml = "";
+        for (var aIdx = 0; aIdx < db.merchants.length; aIdx++) {
+          var am = db.merchants[aIdx];
+          accSumHtml +=
+            '<div class="item-row-card">' +
+            '<div class="item-row-main">' +
+            '<b>' + safeText(am.name) + '</b> (' + safeText(am.code) + ')' +
+            '<div class="item-row-meta">' +
+            '<span>هاتف: ' + safeText(am.phone || "—") + '</span>' +
+            '<span>عنوان: ' + safeText(am.address || "—") + '</span>' +
+            '</div></div>' +
+            '<div class="item-row-controls">' +
+            '<span style="color:var(--primary); font-weight:800;">المديونية: ' + Number(am.debt || 0) + ' ج.م</span>' +
+            '</div></div>';
+        }
+        document.getElementById("accountsSummaryList").innerHTML = accSumHtml || '<div style="color:var(--muted);">لا توجد حسابات عملاء</div>';
+
+        var txHtml = "";
+        for (var txIdx = 0; txIdx < db.accountTx.length; txIdx++) {
+          var tx = db.accountTx[txIdx];
+          txHtml +=
+            '<div class="item-row-card">' +
+            '<div class="item-row-main">' +
+            '<b>' + safeText(tx.actionLabel) + '</b> — ' + safeText(tx.name) + ' (' + safeText(tx.code) + ')' +
+            '<div class="item-row-meta">' +
+            '<span>المبلغ: <b>' + Number(tx.amount || 0) + ' ج.م</b></span>' +
+            '<span>المديونية بعد الحركة: <b>' + Number(tx.balanceAfter || 0) + ' ج.م</b></span>' +
+            '<span>التاريخ: ' + safeText(tx.date) + '</span>' +
+            (tx.note ? '<span>ملاحظة: ' + safeText(tx.note) + '</span>' : '') +
+            '</div></div></div>';
+        }
+        document.getElementById("accountTxList").innerHTML = txHtml || '<div style="color:var(--muted);">لا توجد حركات حسابات بعد</div>';
 
         var dHtml = "";
         for (var y = 0; y < db.deliveries.length; y++) {
           var d = db.deliveries[y];
           dHtml +=
-            "<tr>" +
-            "<td>" + safeText(d.code) + "</td>" +
-            "<td>" + safeText(d.item) + "</td>" +
-            "<td>" + Number(d.qty || 0) + "</td>" +
-            "<td>" + safeText(d.note || "") + "</td>" +
-            '<td><button type="button" class="btn-red del-delivery-btn" data-id="' + safeText(d.id) + '">حذف</button></td>' +
-            "</tr>";
+            '<div class="item-row-card">' +
+            '<div class="item-row-main">' +
+            '<b>' + safeText(d.item) + '</b> — عميل: ' + safeText(d.code) +
+            '<div class="item-row-meta">' +
+            '<span>الكمية: <b>' + Number(d.qty || 0) + '</b></span>' +
+            (d.orderId ? '<span>فاتورة #' + safeText(d.orderId) + '</span>' : '') +
+            (d.note ? '<span>ملاحظة: ' + safeText(d.note) + '</span>' : '') +
+            '</div></div>' +
+            '<div class="item-row-controls">' +
+            '<button type="button" class="btn-green deliver-done-btn" data-id="' + safeText(d.id) + '">تم تسليمه</button>' +
+            '<button type="button" class="btn-red del-delivery-btn" data-id="' + safeText(d.id) + '">حذف</button>' +
+            '</div></div>';
         }
-        document.getElementById("deliveryRows").innerHTML = dHtml || '<tr><td colspan="5">لا يوجد أصناف تحت التسليم</td></tr>';
+        document.getElementById("deliveryList").innerHTML = dHtml || '<div style="color:var(--muted);">لا يوجد أصناف تحت التسليم</div>';
 
+        if (activeOrderId) renderOrderEditor(activeOrderId);
+        refreshNotifBadge();
         bindDynamicAdminActions();
+        bindAllZeroInputs();
+      }
+
+      function renderOrderEditor(orderId) {
+        var order = null;
+        for (var i = 0; i < db.orders.length; i++) {
+          if (db.orders[i].id === orderId) { order = db.orders[i]; break; }
+        }
+        if (!order) { document.getElementById("invoiceEditor").classList.add("hidden"); return; }
+        activeOrderId = order.id;
+        document.getElementById("invoiceEditor").classList.remove("hidden");
+        document.getElementById("editorTitle").textContent =
+          "مراجعة وتعديل الفاتورة #" + order.id + " — " + order.name + " (" + (order.status || "جديدة") + ")";
+        document.getElementById("invDiscPct").value = Number(order.invDiscPct || 0);
+        document.getElementById("invDiscAmt").value = Number(order.invDiscAmt || 0);
+        document.getElementById("invAdminNote").value = order.adminNote || "";
+
+        var pickHtml = "";
+        for (var pIdx = 0; pIdx < db.products.length; pIdx++) {
+          var pr = db.products[pIdx];
+          pickHtml += '<option value="' + safeText(pr.code) + '">' + safeText(pr.name) + ' (' + Number(pr.price || 0) + ' ج.م)</option>';
+        }
+        document.getElementById("editPickProduct").innerHTML = pickHtml || '<option value="">لا توجد أصناف</option>';
+
+        var items = Array.isArray(order.items) ? order.items : [];
+        var iHtml = "";
+        for (var j = 0; j < items.length; j++) {
+          var it = items[j];
+          var lineTotal = Math.round(Number(it.qty || 0) * Number(it.price || 0) * (1 - Number(it.itemDiscPct || 0) / 100) * 100) / 100;
+          var checkedAttr = it.underDelivery ? "checked" : "";
+          var stateText = it.delivered ? "تم التسليم" : (it.underDelivery ? "تحت التسليم" : "عادي");
+          iHtml +=
+            '<div class="item-row-card">' +
+            '<div class="item-row-main">' +
+            '<b>' + safeText(it.name) + '</b> (' + safeText(it.code) + ') — <span class="badge b-prep">' + safeText(stateText) + '</span>' +
+            '<div class="item-row-meta">' +
+            '<span>سعر الوحدة: ' + Number(it.price || 0) + '</span>' +
+            '<span>إجمالي البند: <b>' + lineTotal + ' ج.م</b></span>' +
+            '</div></div>' +
+            '<div class="item-row-controls">' +
+            '<label style="margin:0; font-size:0.8rem;">الكمية:<input type="number" min="1" value="' + Number(it.qty || 1) + '" class="qty-box edit-item-qty" data-idx="' + j + '" /></label>' +
+            '<label style="margin:0; font-size:0.8rem;">خصم %:<input type="number" min="0" max="95" step="0.5" value="' + Number(it.itemDiscPct || 0) + '" class="qty-box item-disc-input" data-idx="' + j + '" /></label>' +
+            '<label style="margin:0; font-size:0.8rem; display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="checkbox" ' + checkedAttr + ' class="item-under-chk" data-idx="' + j + '" style="width:16px; height:16px;" />تحت التسليم</label>' +
+            '<button type="button" class="btn-red remove-order-item-btn" data-idx="' + j + '">حذف البند</button>' +
+            '</div></div>';
+        }
+        document.getElementById("editorItemsList").innerHTML = iHtml || '<div style="color:var(--muted);">لا توجد بنود في الفاتورة</div>';
+
+        var totals = calcOrderTotals(order);
+        document.getElementById("editorSummary").innerHTML =
+          "<span>قبل الخصم: <b>" + totals.subtotal + " ج.م</b></span>" +
+          "<span>الخصم: <b style='color:var(--amber);'>" + totals.totalDiscount + " ج.م</b></span>" +
+          "<span>الصافي: <b style='color:var(--primary);'>" + totals.net + " ج.م</b></span>";
+
+        var qtyInputs = document.querySelectorAll(".edit-item-qty");
+        for (var qi = 0; qi < qtyInputs.length; qi++) {
+          qtyInputs[qi].addEventListener("change", function() {
+            var idx = parseInt(this.getAttribute("data-idx"), 10);
+            var val = parseInt(this.value || "1", 10);
+            if (isNaN(val) || val < 1) val = 1;
+            if (order.items && order.items[idx]) {
+              order.items[idx].qty = val;
+              writeDb();
+              renderOrderEditor(order.id);
+              drawAdmin();
+            }
+          });
+        }
+
+        var discInputs = document.querySelectorAll(".item-disc-input");
+        for (var k = 0; k < discInputs.length; k++) {
+          discInputs[k].addEventListener("change", function() {
+            var idx = parseInt(this.getAttribute("data-idx"), 10);
+            var val = parseFloat(this.value || "0");
+            if (isNaN(val) || val < 0) val = 0;
+            if (val > 95) val = 95;
+            if (order.items && order.items[idx]) {
+              order.items[idx].itemDiscPct = val;
+              writeDb();
+              renderOrderEditor(order.id);
+              drawAdmin();
+            }
+          });
+        }
+
+        var underChecks = document.querySelectorAll(".item-under-chk");
+        for (var u = 0; u < underChecks.length; u++) {
+          underChecks[u].addEventListener("change", function() {
+            var idx = parseInt(this.getAttribute("data-idx"), 10);
+            if (order.items && order.items[idx]) {
+              var checked = !!this.checked;
+              order.items[idx].underDelivery = checked;
+              if (checked) {
+                order.items[idx].delivered = false;
+                syncSingleItemDelivery(order, order.items[idx]);
+              }
+              writeDb();
+              renderOrderEditor(order.id);
+              drawAdmin();
+            }
+          });
+        }
+
+        var rmBtns = document.querySelectorAll(".remove-order-item-btn");
+        for (var rb = 0; rb < rmBtns.length; rb++) {
+          rmBtns[rb].addEventListener("click", function() {
+            var idx = parseInt(this.getAttribute("data-idx"), 10);
+            if (order.items && order.items[idx]) {
+              order.items.splice(idx, 1);
+              writeDb();
+              renderOrderEditor(order.id);
+              drawAdmin();
+            }
+          });
+        }
+        bindAllZeroInputs();
+      }
+
+      function syncSingleItemDelivery(order, item) {
+        var exists = db.deliveries.some(function(d) {
+          return d.orderId === order.id && d.code === order.code && d.item === item.name;
+        });
+        if (!exists) {
+          db.deliveries.push({
+            id: "D-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+            orderId: order.id,
+            code: order.code,
+            item: item.name,
+            qty: Number(item.qty || 1),
+            note: "فاتورة #" + order.id
+          });
+        }
+      }
+
+      function addItemToActiveOrder() {
+        if (!activeOrderId) return;
+        var pCode = document.getElementById("editPickProduct").value;
+        var qty = parseInt(document.getElementById("editPickQty").value || "1", 10);
+        if (!pCode || isNaN(qty) || qty < 1) return;
+        var prod = null;
+        for (var i = 0; i < db.products.length; i++) {
+          if (db.products[i].code === pCode) { prod = db.products[i]; break; }
+        }
+        if (!prod) return;
+        for (var j = 0; j < db.orders.length; j++) {
+          if (db.orders[j].id === activeOrderId) {
+            if (!Array.isArray(db.orders[j].items)) db.orders[j].items = [];
+            db.orders[j].items.push({
+              code: prod.code,
+              name: prod.name,
+              qty: qty,
+              price: Number(prod.price || 0),
+              itemDiscPct: 0,
+              underDelivery: false,
+              delivered: false
+            });
+            writeDb();
+            renderOrderEditor(activeOrderId);
+            drawAdmin();
+            break;
+          }
+        }
+      }
+
+      function syncEditorInputsToOrder(order) {
+        var pct = parseFloat(document.getElementById("invDiscPct").value || "0");
+        var amt = parseFloat(document.getElementById("invDiscAmt").value || "0");
+        var note = (document.getElementById("invAdminNote").value || "").trim();
+        order.invDiscPct = isNaN(pct) || pct < 0 ? 0 : Math.min(95, pct);
+        order.invDiscAmt = isNaN(amt) || amt < 0 ? 0 : amt;
+        order.adminNote = note;
+      }
+
+      function saveOrderItemFlagsAndDeliveries(order) {
+        var items = Array.isArray(order.items) ? order.items : [];
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].underDelivery && !items[i].delivered) syncSingleItemDelivery(order, items[i]);
+        }
+      }
+
+      function sendOfferToMerchant() {
+        if (!activeOrderId) return;
+        for (var i = 0; i < db.orders.length; i++) {
+          if (db.orders[i].id === activeOrderId) {
+            var o = db.orders[i];
+            syncEditorInputsToOrder(o);
+            saveOrderItemFlagsAndDeliveries(o);
+            o.status = "بانتظار موافقة العميل";
+            var t = calcOrderTotals(o);
+            addNotif("merchant", o.code, "تم إرسال الأسعار والخصومات على الفاتورة #" + o.id + " (الصافي: " + t.net + " ج.م) بانتظار موافقتك");
+            writeDb();
+            drawAdmin();
+            renderOrderEditor(o.id);
+            notify("adminNotice", "تم إرسال الفاتورة والخصومات للعميل");
+            break;
+          }
+        }
+      }
+
+      function settleDebtIfNotSettled(order) {
+        if (order.debtSettled) return;
+        var t = calcOrderTotals(order);
+        order.finalTotal = t.net;
+        order.debtSettled = true;
+        for (var mIdx = 0; mIdx < db.merchants.length; mIdx++) {
+          if (db.merchants[mIdx].code === order.code) {
+            var nextDebt = Math.round((Number(db.merchants[mIdx].debt || 0) + t.net) * 100) / 100;
+            db.merchants[mIdx].debt = nextDebt;
+            db.accountTx.unshift({
+              id: "TX-" + Date.now(),
+              code: order.code,
+              name: order.name,
+              date: todayStr(),
+              actionLabel: "إضافة مديونية — فاتورة #" + order.id,
+              amount: t.net,
+              balanceAfter: nextDebt,
+              note: "خصم إجمالي: " + t.totalDiscount + " ج.م"
+            });
+            break;
+          }
+        }
+        if (t.totalDiscount > 0) {
+          db.myDiscounts.unshift({
+            id: "MD-" + Date.now(),
+            date: todayStr(),
+            type: "خصم منحته لعميل",
+            party: order.name + " (#" + order.id + ")",
+            value: t.totalDiscount,
+            note: order.adminNote || "خصم على الفاتورة"
+          });
+        }
+      }
+
+      function setWorkOnOrder(orderId) {
+        for (var i = 0; i < db.orders.length; i++) {
+          var o = db.orders[i];
+          if (o.id === orderId) {
+            if (o.id === activeOrderId) syncEditorInputsToOrder(o);
+            saveOrderItemFlagsAndDeliveries(o);
+            settleDebtIfNotSettled(o);
+            o.status = "تم العمل على طلبك";
+            addNotif("merchant", o.code, "تم العمل على طلبك رقم #" + o.id);
+            writeDb();
+            drawAdmin();
+            if (activeOrderId === o.id) renderOrderEditor(o.id);
+            notify("adminNotice", "تم إرسال إشعار للعميل: تم العمل على طلبك");
+            break;
+          }
+        }
+      }
+
+      function markInvoiceReceived(orderId) {
+        for (var i = 0; i < db.orders.length; i++) {
+          var o = db.orders[i];
+          if (o.id === orderId) {
+            if (o.id === activeOrderId) syncEditorInputsToOrder(o);
+            saveOrderItemFlagsAndDeliveries(o);
+            settleDebtIfNotSettled(o);
+            o.status = "تم استلام الفاتورة";
+            addNotif("merchant", o.code, "تم استلام الفاتورة رقم #" + o.id);
+            writeDb();
+            drawAdmin();
+            if (activeOrderId === o.id) renderOrderEditor(o.id);
+            notify("adminNotice", "تم إرسال إشعار للعميل: تم استلام الفاتورة");
+            break;
+          }
+        }
+      }
+
+      function markDeliveryItemDone(delId) {
+        var target = null;
+        for (var i = 0; i < db.deliveries.length; i++) {
+          if (db.deliveries[i].id === delId) { target = db.deliveries[i]; break; }
+        }
+        if (!target) return;
+        db.deliveries = db.deliveries.filter(function(d) { return d.id !== delId; });
+        if (target.orderId) {
+          for (var j = 0; j < db.orders.length; j++) {
+            var ord = db.orders[j];
+            if (ord.id === target.orderId) {
+              var items = Array.isArray(ord.items) ? ord.items : [];
+              for (var k = 0; k < items.length; k++) {
+                if (items[k].name === target.item) {
+                  items[k].underDelivery = false;
+                  items[k].delivered = true;
+                }
+              }
+              break;
+            }
+          }
+        }
+        addNotif("merchant", target.code, "تم استلام صنف (" + target.item + ")");
+        writeDb();
+        drawAdmin();
+        if (activeOrderId) renderOrderEditor(activeOrderId);
+        notify("adminNotice", "تم تسليم الصنف وإرسال إشعار للعميل");
       }
 
       function bindDynamicAdminActions() {
+        var editM = document.querySelectorAll(".edit-merchant-btn");
+        for (var em = 0; em < editM.length; em++) {
+          editM[em].addEventListener("click", function() {
+            var code = this.getAttribute("data-code");
+            for (var idx = 0; idx < db.merchants.length; idx++) {
+              if (db.merchants[idx].code === code) {
+                var item = db.merchants[idx];
+                document.getElementById("mCode").value = item.code;
+                document.getElementById("mName").value = item.name;
+                document.getElementById("mPass").value = item.pass;
+                document.getElementById("mPhone").value = item.phone || "";
+                document.getElementById("mAddress").value = item.address || "";
+                document.getElementById("mDisc").value = item.disc;
+                document.getElementById("mDebt").value = item.debt;
+                break;
+              }
+            }
+          });
+        }
+
         var delM = document.querySelectorAll(".del-merchant-btn");
         for (var i = 0; i < delM.length; i++) {
           delM[i].addEventListener("click", function() {
             var code = this.getAttribute("data-code");
             db.merchants = db.merchants.filter(function(item) { return item.code !== code; });
             writeDb();
+            setAutoMerchantCode();
             drawAdmin();
-            notify("adminNotice", "تم حذف التاجر");
+            notify("adminNotice", "تم حذف العميل");
+          });
+        }
+
+        var editP = document.querySelectorAll(".edit-product-btn");
+        for (var ep = 0; ep < editP.length; ep++) {
+          editP[ep].addEventListener("click", function() {
+            var code = this.getAttribute("data-code");
+            for (var idx = 0; idx < db.products.length; idx++) {
+              if (db.products[idx].code === code) {
+                var item = db.products[idx];
+                document.getElementById("pCode").value = item.code;
+                document.getElementById("pName").value = item.name;
+                document.getElementById("pPrice").value = item.price;
+                document.getElementById("pStock").value = item.stock;
+                break;
+              }
+            }
           });
         }
 
@@ -662,31 +1346,36 @@
             var code = this.getAttribute("data-code");
             db.products = db.products.filter(function(item) { return item.code !== code; });
             writeDb();
+            setAutoProductCode();
             drawAdmin();
             notify("adminNotice", "تم حذف الصنف");
           });
         }
 
-        var appO = document.querySelectorAll(".approve-order-btn");
-        for (var k = 0; k < appO.length; k++) {
-          appO[k].addEventListener("click", function() {
+        var openO = document.querySelectorAll(".open-order-btn");
+        for (var k = 0; k < openO.length; k++) {
+          openO[k].addEventListener("click", function() { renderOrderEditor(this.getAttribute("data-id")); });
+        }
+
+        var quickRec = document.querySelectorAll(".quick-receive-inv-btn");
+        for (var qr = 0; qr < quickRec.length; qr++) {
+          quickRec[qr].addEventListener("click", function() { markInvoiceReceived(this.getAttribute("data-id")); });
+        }
+
+        var delMD = document.querySelectorAll(".del-mydisc-btn");
+        for (var md = 0; md < delMD.length; md++) {
+          delMD[md].addEventListener("click", function() {
             var id = this.getAttribute("data-id");
-            for (var idx = 0; idx < db.orders.length; idx++) {
-              if (db.orders[idx].id === id && db.orders[idx].status !== "معتمدة") {
-                db.orders[idx].status = "معتمدة";
-                for (var mIdx = 0; mIdx < db.merchants.length; mIdx++) {
-                  if (db.merchants[mIdx].code === db.orders[idx].code) {
-                    db.merchants[mIdx].debt = Number(db.merchants[mIdx].debt || 0) + Number(db.orders[idx].total || 0);
-                    break;
-                  }
-                }
-                break;
-              }
-            }
+            db.myDiscounts = db.myDiscounts.filter(function(item) { return item.id !== id; });
             writeDb();
             drawAdmin();
-            notify("adminNotice", "تم اعتماد الفاتورة");
+            notify("adminNotice", "تم حذف سجل الخصم");
           });
+        }
+
+        var doneD = document.querySelectorAll(".deliver-done-btn");
+        for (var dd = 0; dd < doneD.length; dd++) {
+          doneD[dd].addEventListener("click", function() { markDeliveryItemDone(this.getAttribute("data-id")); });
         }
 
         var delD = document.querySelectorAll(".del-delivery-btn");
@@ -702,50 +1391,135 @@
       }
 
       function saveMerchant() {
-        var code = (document.getElementById("mCode").value || "").trim().toUpperCase();
+        var code = (document.getElementById("mCode").value || "").trim();
+        if (!code) code = generateNumericCode(100, db.merchants);
         var name = (document.getElementById("mName").value || "").trim();
-        var pass = (document.getElementById("mPass").value || "").trim() || "1111";
+        var pass = (document.getElementById("mPass").value || "").trim();
+        var phone = (document.getElementById("mPhone").value || "").trim();
+        var address = (document.getElementById("mAddress").value || "").trim();
         var disc = Number(document.getElementById("mDisc").value || 0);
         var debt = Number(document.getElementById("mDebt").value || 0);
-        if (!code || !name || code === ADMIN_CODE) return;
+        if (!name || !pass || code === ADMIN_CODE) return;
 
         var idx = -1;
         for (var i = 0; i < db.merchants.length; i++) {
-          if (String(db.merchants[i].code).toUpperCase() === code) {
-            idx = i;
-            break;
-          }
+          if (String(db.merchants[i].code).trim() === code) { idx = i; break; }
         }
-        var rec = { code: code, name: name, pass: pass, disc: disc, debt: debt };
+        var rec = { code: code, name: name, pass: pass, phone: phone, address: address, disc: disc, debt: debt };
         if (idx >= 0) db.merchants[idx] = rec;
         else db.merchants.push(rec);
 
         writeDb();
+        document.getElementById("mName").value = "";
+        document.getElementById("mPass").value = "";
+        document.getElementById("mPhone").value = "";
+        document.getElementById("mAddress").value = "";
+        document.getElementById("mDisc").value = "0";
+        document.getElementById("mDebt").value = "0";
+        setAutoMerchantCode();
         drawAdmin();
-        notify("adminNotice", "تم حفظ بيانات التاجر");
+        notify("adminNotice", "تم حفظ العميل بكود: " + code);
       }
 
       function saveProduct() {
-        var code = (document.getElementById("pCode").value || "").trim().toUpperCase();
+        var code = (document.getElementById("pCode").value || "").trim();
+        if (!code) code = generateNumericCode(100, db.products);
         var name = (document.getElementById("pName").value || "").trim();
         var price = Number(document.getElementById("pPrice").value || 0);
         var stock = Number(document.getElementById("pStock").value || 0);
-        if (!code || !name || price <= 0) return;
+        if (!name || price <= 0) return;
 
         var idx = -1;
         for (var i = 0; i < db.products.length; i++) {
-          if (String(db.products[i].code).toUpperCase() === code) {
-            idx = i;
-            break;
-          }
+          if (String(db.products[i].code).trim() === code) { idx = i; break; }
         }
         var rec = { code: code, name: name, price: price, stock: stock };
         if (idx >= 0) db.products[idx] = rec;
         else db.products.push(rec);
 
         writeDb();
+        document.getElementById("pName").value = "";
+        document.getElementById("pPrice").value = "0";
+        document.getElementById("pStock").value = "0";
+        setAutoProductCode();
         drawAdmin();
-        notify("adminNotice", "تم حفظ الصنف");
+        notify("adminNotice", "تم حفظ الصنف بكود: " + code);
+      }
+
+      function addMyDiscount() {
+        var type = document.getElementById("myDiscType").value;
+        var party = (document.getElementById("myDiscParty").value || "").trim();
+        var value = parseFloat(document.getElementById("myDiscValue").value || "0");
+        var note = (document.getElementById("myDiscNote").value || "").trim();
+        if (!party || isNaN(value) || value <= 0) return;
+
+        db.myDiscounts.unshift({
+          id: "MD-" + Date.now(),
+          date: todayStr(),
+          type: type,
+          party: party,
+          value: Math.round(value * 100) / 100,
+          note: note
+        });
+        writeDb();
+        document.getElementById("myDiscParty").value = "";
+        document.getElementById("myDiscValue").value = "0";
+        document.getElementById("myDiscNote").value = "";
+        drawAdmin();
+        notify("adminNotice", "تمت الإضافة في خصوماتي");
+      }
+
+      function saveAccountTx() {
+        var code = document.getElementById("accMerchant").value;
+        var action = document.getElementById("accAction").value;
+        var amount = parseFloat(document.getElementById("accAmount").value || "0");
+        var note = (document.getElementById("accNote").value || "").trim();
+        if (!code || isNaN(amount) || amount <= 0) return;
+
+        for (var i = 0; i < db.merchants.length; i++) {
+          if (db.merchants[i].code === code) {
+            var m = db.merchants[i];
+            var curDebt = Number(m.debt || 0);
+            var nextDebt = curDebt;
+            var label = "";
+            var notifText = "";
+
+            if (action === "add_debt") {
+              nextDebt = Math.round((curDebt + amount) * 100) / 100;
+              label = "إضافة مديونية";
+              notifText = "تمت إضافة مديونية بمبلغ " + amount + " ج.م على حسابك — المديونية الحالية: " + nextDebt + " ج.م";
+            } else if (action === "paid_to") {
+              nextDebt = Math.max(0, Math.round((curDebt - amount) * 100) / 100);
+              label = "مدفوع له";
+              notifText = "تم تسجيل مدفوع له بمبلغ " + amount + " ج.م — المديونية الحالية: " + nextDebt + " ج.م";
+            } else if (action === "paid_from") {
+              nextDebt = Math.round((curDebt + amount) * 100) / 100;
+              label = "مدفوع منه";
+              notifText = "تم تسجيل مدفوع منه بمبلغ " + amount + " ج.م — المديونية الحالية: " + nextDebt + " ج.م";
+            }
+
+            m.debt = nextDebt;
+            db.accountTx.unshift({
+              id: "TX-" + Date.now(),
+              code: m.code,
+              name: m.name,
+              date: todayStr(),
+              actionLabel: label,
+              amount: Math.round(amount * 100) / 100,
+              balanceAfter: nextDebt,
+              note: note
+            });
+
+            addNotif("merchant", m.code, notifText);
+            break;
+          }
+        }
+
+        writeDb();
+        document.getElementById("accAmount").value = "0";
+        document.getElementById("accNote").value = "";
+        drawAdmin();
+        notify("adminNotice", "تم تحديث حساب العميل");
       }
 
       function addDelivery() {
@@ -753,41 +1527,38 @@
         var item = (document.getElementById("dItem").value || "").trim();
         var qty = Number(document.getElementById("dQty").value || 1);
         var note = (document.getElementById("dNote").value || "").trim();
-        if (!code || !item) return;
+        if (!code || !item || isNaN(qty) || qty < 1) return;
 
         db.deliveries.push({ id: "D-" + Date.now(), code: code, item: item, qty: qty, note: note });
         writeDb();
+        document.getElementById("dItem").value = "";
+        document.getElementById("dQty").value = "0";
+        document.getElementById("dNote").value = "";
         drawAdmin();
         notify("adminNotice", "تمت الإضافة لقائمة تحت التسليم");
-      }
-
-      function openMerchantTab(name) {
-        var list = ["catalog", "invoices", "delivery"];
-        for (var i = 0; i < list.length; i++) {
-          var t = list[i];
-          document.getElementById("mPanel-" + t).classList.toggle("hidden", t !== name);
-          document.getElementById("mBtn-" + t).classList.toggle("active", t === name);
-        }
       }
 
       function drawMerchant() {
         for (var i = 0; i < db.merchants.length; i++) {
           if (db.merchants[i].code === me.code) {
             me.name = db.merchants[i].name;
+            me.phone = db.merchants[i].phone || "";
+            me.address = db.merchants[i].address || "";
             me.disc = db.merchants[i].disc;
             me.debt = db.merchants[i].debt;
             break;
           }
         }
 
+        document.getElementById("clientWelcomeTitle").textContent = me.name + " (" + me.code + ")";
+
         var myOrd = db.orders.filter(function(o) { return o.code === me.code; });
         var myDel = db.deliveries.filter(function(d) { return d.code === me.code; });
 
         document.getElementById("merchantStats").innerHTML =
-          '<div class="stat"><div class="stat-title">الاسم</div><div class="stat-num" style="font-size:1rem;">' + safeText(me.name) + '</div></div>' +
-          '<div class="stat"><div class="stat-title">الخصم</div><div class="stat-num">' + Number(me.disc || 0) + '%</div></div>' +
-          '<div class="stat"><div class="stat-title">المديونية</div><div class="stat-num">' + Number(me.debt || 0) + '</div></div>' +
-          '<div class="stat"><div class="stat-title">تحت التسليم</div><div class="stat-num">' + myDel.length + '</div></div>';
+          '<div class="kpi-pill"><span>الخصم الافتراضي</span><strong>' + Number(me.disc || 0) + '%</strong></div>' +
+          '<div class="kpi-pill"><span>المديونية</span><strong>' + Number(me.debt || 0) + ' ج.م</strong></div>' +
+          '<div class="kpi-pill"><span>تحت التسليم</span><strong>' + myDel.length + '</strong></div>';
 
         var factor = 1 - Number(me.disc || 0) / 100;
         var cHtml = "";
@@ -796,14 +1567,18 @@
           var net = Math.round(Number(p.price || 0) * factor * 100) / 100;
           var q = bag[p.code] || 0;
           cHtml +=
-            "<tr>" +
-            "<td>" + safeText(p.name) + "</td>" +
-            "<td>" + Number(p.price || 0) + "</td>" +
-            "<td><b>" + net + "</b></td>" +
-            '<td><input type="number" min="0" value="' + q + '" style="width:80px;" class="qty-input" data-code="' + safeText(p.code) + '" /></td>' +
-            "</tr>";
+            '<div class="item-row-card">' +
+            '<div class="item-row-main">' +
+            '<b>' + safeText(p.name) + '</b> <span style="color:var(--muted); font-size:0.82rem;">#' + safeText(p.code) + '</span>' +
+            '<div class="item-row-meta">' +
+            '<span>السعر: <b>' + Number(p.price || 0) + ' ج.م</b></span>' +
+            '<span>تقدير بعد خصمك: <b>' + net + ' ج.م</b></span>' +
+            '</div></div>' +
+            '<div class="item-row-controls">' +
+            '<label style="margin:0; font-size:0.8rem;">الكمية:<input type="number" min="0" value="' + q + '" class="qty-box qty-input" data-code="' + safeText(p.code) + '" /></label>' +
+            '</div></div>';
         }
-        document.getElementById("catalogRows").innerHTML = cHtml || '<tr><td colspan="4">لا توجد أصناف</td></tr>';
+        document.getElementById("catalogList").innerHTML = cHtml || '<div style="color:var(--muted);">لا توجد أصناف متاحة حالياً</div>';
         refreshBagCount();
 
         var qtyInputs = document.querySelectorAll(".qty-input");
@@ -820,16 +1595,76 @@
         var oHtml = "";
         for (var k = 0; k < myOrd.length; k++) {
           var o = myOrd[k];
-          oHtml += "<tr><td>" + safeText(o.id) + "</td><td>" + safeText(o.date) + "</td><td>" + Number(o.total || 0) + "</td><td>" + safeText(o.status) + "</td></tr>";
+          var t = calcOrderTotals(o);
+          var btns = "";
+          if (o.status === "بانتظار موافقة العميل") {
+            btns =
+              '<button type="button" class="btn-green agree-offer-btn" data-id="' + safeText(o.id) + '">موافق</button> ' +
+              '<button type="button" class="btn-red reject-offer-btn" data-id="' + safeText(o.id) + '">غير موافق</button>';
+          }
+          oHtml +=
+            '<div class="item-row-card">' +
+            '<div class="item-row-main">' +
+            '<b>فاتورة #' + safeText(o.id) + '</b> ' + statusBadge(o.status) +
+            '<div class="item-row-meta">' +
+            '<span>التاريخ: ' + safeText(o.date) + '</span>' +
+            '<span>قبل الخصم: ' + t.subtotal + '</span>' +
+            '<span>الخصم: ' + t.totalDiscount + '</span>' +
+            '<span>الصافي: <b>' + t.net + ' ج.م</b></span>' +
+            (o.adminNote ? '<span>ملاحظة: ' + safeText(o.adminNote) + '</span>' : '') +
+            '</div></div>' +
+            (btns ? '<div class="item-row-controls">' + btns + '</div>' : '') +
+            '</div>';
         }
-        document.getElementById("myOrdersRows").innerHTML = oHtml || '<tr><td colspan="4">لا توجد فواتير</td></tr>';
+        document.getElementById("myOrdersList").innerHTML = oHtml || '<div style="color:var(--muted);">لا توجد فواتير بعد</div>';
+
+        var agreeBtns = document.querySelectorAll(".agree-offer-btn");
+        for (var ag = 0; ag < agreeBtns.length; ag++) {
+          agreeBtns[ag].addEventListener("click", function() { merchantRespondOffer(this.getAttribute("data-id"), true); });
+        }
+
+        var rejBtns = document.querySelectorAll(".reject-offer-btn");
+        for (var rj = 0; rj < rejBtns.length; rj++) {
+          rejBtns[rj].addEventListener("click", function() { merchantRespondOffer(this.getAttribute("data-id"), false); });
+        }
 
         var dHtml = "";
         for (var n = 0; n < myDel.length; n++) {
           var d = myDel[n];
-          dHtml += "<tr><td>" + safeText(d.item) + "</td><td>" + Number(d.qty || 0) + "</td><td>" + safeText(d.note || "") + "</td></tr>";
+          dHtml +=
+            '<div class="item-row-card">' +
+            '<div class="item-row-main">' +
+            '<b>' + safeText(d.item) + '</b>' +
+            '<div class="item-row-meta">' +
+            '<span>الكمية المتبقية: <b>' + Number(d.qty || 0) + '</b></span>' +
+            (d.note ? '<span>ملاحظة: ' + safeText(d.note) + '</span>' : '') +
+            '</div></div></div>';
         }
-        document.getElementById("myDeliveryRows").innerHTML = dHtml || '<tr><td colspan="3">لا يوجد أصناف تحت التسليم</td></tr>';
+        document.getElementById("myDeliveryList").innerHTML = dHtml || '<div style="color:var(--muted);">لا يوجد أصناف تحت التسليم</div>';
+
+        refreshNotifBadge();
+        bindAllZeroInputs();
+      }
+
+      function merchantRespondOffer(orderId, accepted) {
+        for (var i = 0; i < db.orders.length; i++) {
+          var o = db.orders[i];
+          if (o.id === orderId) {
+            if (accepted) {
+              o.status = "تم استلام الطلب";
+              addNotif("merchant", o.code, "تم استلام الطلب #" + o.id + " بعد موافقتك على الأسعار");
+              addNotif("admin", ADMIN_CODE, "العميل " + o.name + " وافق على الأسعار في الفاتورة #" + o.id);
+              notify("merchantNotice", "تم تأكيد موافقتك: تم استلام الطلب");
+            } else {
+              o.status = "مرفوضة من العميل";
+              addNotif("admin", ADMIN_CODE, "العميل " + o.name + " لم يوافق على الأسعار في الفاتورة #" + o.id);
+              notify("merchantNotice", "تم تسجيل عدم الموافقة وإبلاغ الإدارة");
+            }
+            writeDb();
+            drawMerchant();
+            break;
+          }
+        }
       }
 
       function refreshBagCount() {
@@ -841,34 +1676,51 @@
       }
 
       function sendOrder() {
-        var factor = 1 - Number(me.disc || 0) / 100;
-        var total = 0;
+        var items = [];
         var hasAny = false;
         for (var k in bag) {
-          if (Object.prototype.hasOwnProperty.call(bag, k)) {
+          if (Object.prototype.hasOwnProperty.call(bag, k) && bag[k] > 0) {
             hasAny = true;
             for (var i = 0; i < db.products.length; i++) {
               if (db.products[i].code === k) {
-                total += Number(db.products[i].price || 0) * factor * bag[k];
+                items.push({
+                  code: db.products[i].code,
+                  name: db.products[i].name,
+                  qty: bag[k],
+                  price: Number(db.products[i].price || 0),
+                  itemDiscPct: 0,
+                  underDelivery: false,
+                  delivered: false
+                });
                 break;
               }
             }
           }
         }
-        if (!hasAny) return;
+        if (!hasAny || items.length === 0) return;
 
-        db.orders.unshift({
-          id: "INV-" + Math.floor(1000 + Math.random() * 9000),
+        var orderId = generateInvoiceNumber();
+        var newOrder = {
+          id: orderId,
           code: me.code,
           name: me.name,
-          date: new Date().toISOString().slice(0, 10),
-          total: Math.round(total * 100) / 100,
-          status: "قيد المراجعة"
-        });
+          date: todayStr(),
+          items: items,
+          invDiscPct: 0,
+          invDiscAmt: 0,
+          adminNote: "",
+          debtSettled: false,
+          status: "بانتظار مراجعة الإدارة"
+        };
+        var t = calcOrderTotals(newOrder);
+        newOrder.finalTotal = t.net;
+
+        db.orders.unshift(newOrder);
+        addNotif("admin", ADMIN_CODE, "فاتورة جديدة #" + orderId + " من " + me.name + " بقيمة " + t.subtotal + " ج.م");
         bag = {};
         writeDb();
         drawMerchant();
-        notify("merchantNotice", "تم إرسال الطلب بنجاح");
+        notify("merchantNotice", "تم إرسال الفاتورة #" + orderId);
       }
 
       function exportData() {
@@ -893,9 +1745,14 @@
                 merchants: Array.isArray(obj.merchants) ? obj.merchants : [],
                 products: Array.isArray(obj.products) ? obj.products : [],
                 orders: Array.isArray(obj.orders) ? obj.orders : [],
-                deliveries: Array.isArray(obj.deliveries) ? obj.deliveries : []
+                deliveries: Array.isArray(obj.deliveries) ? obj.deliveries : [],
+                myDiscounts: Array.isArray(obj.myDiscounts) ? obj.myDiscounts : [],
+                accountTx: Array.isArray(obj.accountTx) ? obj.accountTx : [],
+                notifications: Array.isArray(obj.notifications) ? obj.notifications : [],
+                soundEnabled: typeof obj.soundEnabled === "boolean" ? obj.soundEnabled : true
               };
               writeDb();
+              updateSoundButton();
               if (me && me.role === "admin") drawAdmin();
               else if (me && me.role === "merchant") drawMerchant();
             }
@@ -906,34 +1763,58 @@
       }
 
       document.getElementById("loginBtn").addEventListener("click", doLogin);
-      document.getElementById("userPass").addEventListener("keydown", function(e) {
-        if (e.key === "Enter") doLogin();
-      });
+      document.getElementById("userPass").addEventListener("keydown", function(e) { if (e.key === "Enter") doLogin(); });
       document.getElementById("logoutBtn").addEventListener("click", doLogout);
-      document.getElementById("exportBtn").addEventListener("click", exportData);
-      document.getElementById("importTriggerBtn").addEventListener("click", function() {
-        document.getElementById("importInput").click();
+      document.getElementById("soundToggleBtn").addEventListener("click", function() {
+        db.soundEnabled = !db.soundEnabled;
+        writeDb();
+        updateSoundButton();
+        if (db.soundEnabled) playAlertSound();
       });
+      document.getElementById("notifBtn").addEventListener("click", toggleNotifPanel);
+      document.getElementById("clearNotifBtn").addEventListener("click", function() {
+        document.getElementById("notifPanel").classList.add("hidden");
+      });
+      document.getElementById("exportBtn").addEventListener("click", exportData);
+      document.getElementById("importTriggerBtn").addEventListener("click", function() { document.getElementById("importInput").click(); });
       document.getElementById("importInput").addEventListener("change", importData);
 
       var adminTabs = document.querySelectorAll("[data-tab]");
       for (var i = 0; i < adminTabs.length; i++) {
-        adminTabs[i].addEventListener("click", function() {
-          openAdminTab(this.getAttribute("data-tab"));
-        });
-      }
-
-      var merchantTabs = document.querySelectorAll("[data-mtab]");
-      for (var j = 0; j < merchantTabs.length; j++) {
-        merchantTabs[j].addEventListener("click", function() {
-          openMerchantTab(this.getAttribute("data-mtab"));
-        });
+        adminTabs[i].addEventListener("click", function() { openAdminTab(this.getAttribute("data-tab")); });
       }
 
       document.getElementById("saveMerchantBtn").addEventListener("click", saveMerchant);
+      document.getElementById("newMerchantCodeBtn").addEventListener("click", setAutoMerchantCode);
       document.getElementById("saveProductBtn").addEventListener("click", saveProduct);
+      document.getElementById("newCodeBtn").addEventListener("click", setAutoProductCode);
       document.getElementById("addDeliveryBtn").addEventListener("click", addDelivery);
       document.getElementById("sendOrderBtn").addEventListener("click", sendOrder);
+      document.getElementById("addItemToOrderBtn").addEventListener("click", addItemToActiveOrder);
+      document.getElementById("closeEditorBtn").addEventListener("click", function() {
+        activeOrderId = null;
+        document.getElementById("invoiceEditor").classList.add("hidden");
+      });
+      document.getElementById("saveInvoiceEditsBtn").addEventListener("click", function() {
+        if (!activeOrderId) return;
+        for (var i = 0; i < db.orders.length; i++) {
+          if (db.orders[i].id === activeOrderId) {
+            syncEditorInputsToOrder(db.orders[i]);
+            saveOrderItemFlagsAndDeliveries(db.orders[i]);
+            writeDb();
+            drawAdmin();
+            renderOrderEditor(activeOrderId);
+            notify("adminNotice", "تم حفظ تعديلات الفاتورة");
+            break;
+          }
+        }
+      });
+      document.getElementById("sendOfferBtn").addEventListener("click", sendOfferToMerchant);
+      document.getElementById("workOnOrderBtn").addEventListener("click", function() { if (activeOrderId) setWorkOnOrder(activeOrderId); });
+      document.getElementById("receiveInvoiceBtn").addEventListener("click", function() { if (activeOrderId) markInvoiceReceived(activeOrderId); });
+      document.getElementById("addMyDiscBtn").addEventListener("click", addMyDiscount);
+      document.getElementById("saveAccTxBtn").addEventListener("click", saveAccountTx);
+      bindAllZeroInputs();
     })();
   </script>
 </body>
